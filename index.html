@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Moyenne Semestrielle</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    body{font-family:Arial;background:#f4f6f8;display:flex;justify-content:center}
+    .card{background:#fff;padding:20px;margin-top:20px;border-radius:10px;width:100%;max-width:900px}
+    table{width:100%;border-collapse:collapse;font-size:14px}
+    th,td{border:1px solid #ddd;padding:6px;text-align:center}
+    th{background:#e5e7eb}
+    input{width:70px}
+    button{padding:10px 20px;background:#2563eb;color:#fff;border:none;border-radius:6px;margin-top:10px}
+    .admis{color:green;font-weight:bold}
+    .ajourne{color:red;font-weight:bold}
+  </style>
+</head>
+
+<body>
+<div class="card">
+<h2>Moyenne Semestrielle</h2>
+
+<table>
+<tr>
+<th>Module</th><th>Coef</th><th>TD</th><th>Examen</th>
+</tr>
+
+<tr data-type="tdex"><td>Gestion industrielle</td><td>3</td><td><input></td><td><input></td></tr>
+<tr data-type="tdex"><td>Logique combinatoire et séquentielle</td><td>2</td><td><input></td><td><input></td></tr>
+<tr data-type="tdex"><td>Méthode numérique</td><td>2</td><td><input></td><td><input></td></tr>
+<tr data-type="tdex"><td>Recherche opérationnelle</td><td>2</td><td><input></td><td><input></td></tr>
+
+<tr data-type="exam"><td>TP logique combinatoire et séquentielle</td><td>1</td><td>-</td><td><input></td></tr>
+<tr data-type="exam"><td>TP méthode numérique</td><td>1</td><td>-</td><td><input></td></tr>
+<tr data-type="exam"><td>TP recherche opérationnelle</td><td>1</td><td>-</td><td><input></td></tr>
+<tr data-type="exam"><td>Management de projet</td><td>2</td><td>-</td><td><input></td></tr>
+<tr data-type="exam"><td>Droit de l'entreprise</td><td>1</td><td>-</td><td><input></td></tr>
+<tr data-type="exam"><td>Économie de l'entreprise</td><td>1</td><td>-</td><td><input></td></tr>
+<tr data-type="exam"><td>Technique d'expression</td><td>1</td><td>-</td><td><input></td></tr>
+</table>
+
+<button onclick="calculer()">Calculer</button>
+<div id="resultat"></div>
+</div>
+
+<script>
+function calculer(){
+let rows=document.querySelectorAll("table tr");
+let total=0,coefSum=0;
+
+rows.forEach((r,i)=>{
+ if(i===0)return;
+ let coef=Number(r.children[1].innerText);
+ let type=r.dataset.type;
+ let m=0;
+
+ if(type==="tdex"){
+  let td=r.children[2].children[0].value;
+  let ex=r.children[3].children[0].value;
+  if(td===""||ex==="")return;
+  m=td*0.4+ex*0.6;
+ }else{
+  let ex=r.children[3].children[0].value;
+  if(ex==="")return;
+  m=ex;
+ }
+
+ total+=m*coef;
+ coefSum+=coef;
+});
+
+if(coefSum===0){
+ document.getElementById("resultat").innerText="Veuillez saisir les notes";
+ return;
+}
+
+let moy=(total/coefSum).toFixed(2);
+document.getElementById("resultat").innerHTML=
+ "Moyenne : "+moy+"/20<br>"+
+ (moy>=10?"<span class='admis'>Admis</span>":"<span class='ajourne'>Ajourné</span>");
+}
+</script>
+
+</body>
+</html>
